@@ -1,0 +1,778 @@
+<html>
+<head>
+    <meta charset="utf-8"/>
+<meta name="description" content=""/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+
+<title>设计模式详解(Unity + C# 方向) | 路虽远行则将至. 事虽难做则必成!</title>
+
+<link rel="shortcut icon" href="https://jackylvm.github.io/favicon.ico?v=1798006830352">
+
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://jackylvm.github.io/styles/main.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.0/dist/css/bootstrap.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets/highlight.min.js"></script>
+<script src="https://cdn.bootcss.com/highlight.js/9.15.10/languages/dockerfile.min.js"></script>
+<script src="https://cdn.bootcss.com/highlight.js/9.15.10/languages/dart.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/moment@2.27.0/moment.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.0/dist/js/bootstrap.min.js"></script>
+<!-- DEMO JS -->
+<!--<script src="media/scripts/index.js"></script>-->
+
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q55W99FYVJ"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+
+        gtag('js', new Date());
+        gtag('config', 'G-Q55W99FYVJ');
+    </script>
+
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.css">
+</head>
+<body>
+<div class="main gt-bg-theme-color-first">
+    <nav class="navbar navbar-expand-lg">
+    <div class="navbar-brand">
+        <img class="user-avatar" src="/images/avatar.png" alt="头像">
+        <div class="site-name gt-c-content-color-first">
+            路虽远行则将至. 事虽难做则必成!
+        </div>
+    </div>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="fas fa-bars gt-c-content-color-first" style="font-size: 18px"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <div class="navbar-nav mr-auto" style="text-align: center">
+            
+                <div class="nav-item">
+                    
+                        <a href="https://jackylvm.github.io" class="menu gt-a-link">
+                            首页
+                        </a>
+                    
+                </div>
+            
+                <div class="nav-item">
+                    
+                        <a href="https://ursamajorx.com/app/home" class="menu gt-a-link" target="_blank">
+                            大熊座
+                        </a>
+                    
+                </div>
+            
+                <div class="nav-item">
+                    
+                        <a href="https://github.com/jackylvm" class="menu gt-a-link" target="_blank">
+                            Github
+                        </a>
+                    
+                </div>
+            
+                <div class="nav-item">
+                    
+                        <a href="https://jackylvm.github.io/post/na-xie-ji-li-zi-ji-de-dong-xi" class="menu gt-a-link">
+                            座右铭
+                        </a>
+                    
+                </div>
+            
+                <div class="nav-item">
+                    
+                        <a href="https://jackylvm.github.io/post/about" class="menu gt-a-link">
+                            关于
+                        </a>
+                    
+                </div>
+            
+                <div class="nav-item">
+                    
+                        <a href="https://jackylvm.github.io/tags" class="menu gt-a-link">
+                            标签
+                        </a>
+                    
+                </div>
+            
+                <div class="nav-item">
+                    
+                        <a href="https://jackylvm.github.io/archives" class="menu gt-a-link">
+                            归档
+                        </a>
+                    
+                </div>
+            
+        </div>
+        <div style="text-align: center">
+            <form id="gridea-search-form" style="position: relative" data-update="1798006830352" action="/search/index.html">
+                <input class="search-input" autocomplete="off" spellcheck="false" name="q" placeholder="搜索文章" />
+                <i class="fas fa-search gt-c-content-color-first" style="position: absolute; top: 9px; left: 10px;"></i>
+            </form>
+        </div>
+    </div>
+</nav>
+
+    <div class="post-container">
+        <div class="post-detail gt-bg-theme-color-second">
+            <article class="gt-post-content">
+                <h2 class="post-title">
+                    设计模式详解(Unity + C# 方向)
+                </h2>
+                <div class="post-info">
+                    <time class="post-time gt-c-content-color-first">
+                        · 2026-10-18 ·
+                    </time>
+                    
+                        <a href="https://jackylvm.github.io/tag/Jy5mBSbIxq/" class="post-tags">
+                            # 设计模式
+                        </a>
+                    
+                        <a href="https://jackylvm.github.io/tag/mL7ofndKNl/" class="post-tags">
+                            # Unity
+                        </a>
+                    
+                </div>
+                <div class="post-content">
+                    <h2 id="一-什么是设计模式">一、什么是设计模式</h2>
+<p>设计模式(Design Pattern)是软件开发中对<strong>反复出现的设计问题的可复用解决方案</strong>。它不是具体的代码,而是一种&quot;套路&quot;——告诉你类和对象该怎么组织,才能写出<strong>可扩展、可维护、低耦合</strong>的代码。</p>
+<p>它的理论源头是 1994 年&quot;四人帮&quot;(GoF)的《设计模式:可复用面向对象软件的基础》,书中总结了 <strong>23 种经典模式</strong>,分为三大类:</p>
+<table>
+<thead>
+<tr>
+<th>分类</th>
+<th>解决什么问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>创建型</strong>(5 种)</td>
+<td>对象怎么&quot;new&quot;出来,创建过程与使用解耦</td>
+</tr>
+<tr>
+<td><strong>结构型</strong>(7 种)</td>
+<td>类和对象怎么&quot;拼&quot;在一起,组成更大的结构</td>
+</tr>
+<tr>
+<td><strong>行为型</strong>(11 种)</td>
+<td>对象之间怎么&quot;交互&quot;,职责和算法怎么分配</td>
+</tr>
+</tbody>
+</table>
+<p>学习设计模式之前,建议先记住背后的核心思想——<strong>SOLID 原则</strong>(单一职责、开闭原则、里氏替换、接口隔离、依赖倒置)。几乎所有设计模式都是在落实&quot;开闭原则&quot;:<strong>对扩展开放,对修改关闭</strong>。</p>
+<hr>
+<h2 id="二-23-种-gof-模式速览">二、23 种 GoF 模式速览</h2>
+<h3 id="创建型模式">创建型模式</h3>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>一句话说明</th>
+<th>Unity 场景举例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单例 Singleton</td>
+<td>保证全局只有一个实例</td>
+<td>GameManager、AudioManager</td>
+</tr>
+<tr>
+<td>工厂方法 Factory Method</td>
+<td>用方法封装对象的创建</td>
+<td>根据类型生成不同敌人</td>
+</tr>
+<tr>
+<td>抽象工厂 Abstract Factory</td>
+<td>创建&quot;一族&quot;相关对象</td>
+<td>不同关卡主题的一整套怪物+场景</td>
+</tr>
+<tr>
+<td>建造者 Builder</td>
+<td>分步骤构建复杂对象</td>
+<td>角色创建器(捏脸系统)</td>
+</tr>
+<tr>
+<td>原型 Prototype</td>
+<td>通过克隆创建对象</td>
+<td><code>Instantiate(prefab)</code> 本质就是原型</td>
+</tr>
+</tbody>
+</table>
+<h3 id="结构型模式">结构型模式</h3>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>一句话说明</th>
+<th>Unity 场景举例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>适配器 Adapter</td>
+<td>接口不兼容时做转换</td>
+<td>接入第三方 SDK 统一接口</td>
+</tr>
+<tr>
+<td>桥接 Bridge</td>
+<td>抽象与实现分离,各自独立变化</td>
+<td>渲染逻辑与平台分离</td>
+</tr>
+<tr>
+<td>组合 Composite</td>
+<td>树形结构统一对待个体与整体</td>
+<td>场景层级、UI 层级、技能树</td>
+</tr>
+<tr>
+<td>装饰 Decorator</td>
+<td>动态给对象加功能</td>
+<td>武器附魔、Buff 叠加</td>
+</tr>
+<tr>
+<td>外观 Facade</td>
+<td>给复杂子系统一个简单入口</td>
+<td>封装存档系统对外只暴露 Save/Load</td>
+</tr>
+<tr>
+<td>享元 Flyweight</td>
+<td>共享细粒度对象省内存</td>
+<td>瓦片地图、大量树木/子弹共享数据</td>
+</tr>
+<tr>
+<td>代理 Proxy</td>
+<td>控制对对象的访问</td>
+<td>资源懒加载、网络代理</td>
+</tr>
+</tbody>
+</table>
+<h3 id="行为型模式">行为型模式</h3>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>一句话说明</th>
+<th>Unity 场景举例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>责任链 Chain of Responsibility</td>
+<td>请求沿链传递直到被处理</td>
+<td>事件冒泡、伤害结算流程</td>
+</tr>
+<tr>
+<td>命令 Command</td>
+<td>把请求封装成对象</td>
+<td>撤销/重做、输入录制回放</td>
+</tr>
+<tr>
+<td>解释器 Interpreter</td>
+<td>定义语法并解释执行</td>
+<td>技能脚本、对话 DSL</td>
+</tr>
+<tr>
+<td>迭代器 Iterator</td>
+<td>顺序访问集合元素</td>
+<td>C# 的 <code>foreach</code> / <code>IEnumerator</code></td>
+</tr>
+<tr>
+<td>中介者 Mediator</td>
+<td>对象间通过中介通信,避免网状依赖</td>
+<td>UI 面板之间通过 UIManager 通信</td>
+</tr>
+<tr>
+<td>备忘录 Memento</td>
+<td>保存和恢复状态</td>
+<td>存档/读档、快照回滚</td>
+</tr>
+<tr>
+<td>观察者 Observer</td>
+<td>一对多订阅通知</td>
+<td>事件系统、成就系统</td>
+</tr>
+<tr>
+<td>状态 State</td>
+<td>状态改变时行为改变</td>
+<td>AI 状态机、角色状态(跑/跳/攻击)</td>
+</tr>
+<tr>
+<td>策略 Strategy</td>
+<td>算法族可互换</td>
+<td>武器攻击方式、寻路算法切换</td>
+</tr>
+<tr>
+<td>模板方法 Template Method</td>
+<td>骨架固定,步骤留给子类</td>
+<td>关卡流程基类</td>
+</tr>
+<tr>
+<td>访问者 Visitor</td>
+<td>对结构中元素做操作而不改类</td>
+<td>对场景中对象批量导出/统计</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="三-unity-开发中最常用的模式-代码实战">三、Unity 开发中最常用的模式 + 代码实战</h2>
+<p>理论说完,下面挑游戏开发中<strong>真正高频使用</strong>的模式,逐一给出可直接用的 Unity C# 实现。</p>
+<h3 id="1-单例模式singleton-使用频率最高">1. 单例模式(Singleton)—— 使用频率最高</h3>
+<p><strong>场景</strong>:GameManager、AudioManager、UIManager 这类全局唯一的管理者。</p>
+<p>最实用的是<strong>泛型 MonoBehaviour 单例</strong>,任何管理器继承它即可:</p>
+<pre><code class="language-csharp">using UnityEngine;
+
+public class MonoSingleton&lt;T&gt; : MonoBehaviour where T : MonoSingleton&lt;T&gt;
+{
+    private static T _instance;
+
+    public static T Instance
+    {
+        get
+        {
+            if (_instance == null)
+            {
+                _instance = FindObjectOfType&lt;T&gt;();
+                if (_instance == null)
+                {
+                    var go = new GameObject(typeof(T).Name);
+                    _instance = go.AddComponent&lt;T&gt;();
+                }
+            }
+            return _instance;
+        }
+    }
+
+    protected virtual void Awake()
+    {
+        if (_instance != null &amp;&amp; _instance != this)
+        {
+            Destroy(gameObject);   // 场景中已存在,销毁重复者
+            return;
+        }
+        _instance = (T)this;
+        DontDestroyOnLoad(gameObject); // 切场景不销毁
+    }
+}
+</code></pre>
+<p>使用:</p>
+<pre><code class="language-csharp">public class AudioManager : MonoSingleton&lt;AudioManager&gt;
+{
+    public void PlaySFX(AudioClip clip)
+    {
+        // 播放音效……
+    }
+}
+
+// 任意地方调用:
+AudioManager.Instance.PlaySFX(clip);
+</code></pre>
+<blockquote>
+<p><strong>警告</strong>:单例是最容易被滥用的模式。满项目都是 <code>XxxManager.Instance</code> 会形成隐式全局依赖,难以测试。<strong>只给真正的全局服务用</strong>。</p>
+</blockquote>
+<hr>
+<h3 id="2-观察者模式observer-解耦的利器">2. 观察者模式(Observer)—— 解耦的利器</h3>
+<p><strong>场景</strong>:玩家掉血 → UI 更新血条、播放受击音效、触发成就。如果让 Player 直接引用这三个系统,耦合就爆炸了。用事件订阅解决。</p>
+<p>C# 原生就支持:<code>event</code> + <code>Action</code>。</p>
+<pre><code class="language-csharp">using System;
+using UnityEngine;
+
+public class PlayerHealth : MonoBehaviour
+{
+    public event Action&lt;int, int&gt; OnHealthChanged; // 当前血量, 最大血量
+
+    [SerializeField] private int maxHp = 100;
+    private int _hp;
+
+    private void Start()
+    {
+        _hp = maxHp;
+        OnHealthChanged?.Invoke(_hp, maxHp);
+    }
+
+    public void TakeDamage(int damage)
+    {
+        _hp = Mathf.Max(0, _hp - damage);
+        OnHealthChanged?.Invoke(_hp, maxHp); // 发布事件,谁关心谁订阅
+    }
+}
+</code></pre>
+<p>订阅方(UI):</p>
+<pre><code class="language-csharp">public class HealthBarUI : MonoBehaviour
+{
+    [SerializeField] private PlayerHealth player;
+    [SerializeField] private UnityEngine.UI.Slider slider;
+
+    private void OnEnable()  =&gt; player.OnHealthChanged += UpdateBar; // 订阅
+    private void OnDisable() =&gt; player.OnHealthChanged -= UpdateBar; // 必须退订!
+
+    private void UpdateBar(int hp, int max)
+    {
+        slider.value = (float)hp / max;
+    }
+}
+</code></pre>
+<p>再进一步,可以做一个<strong>全局事件中心</strong>(EventBus),让完全不相干的系统也能通信:</p>
+<pre><code class="language-csharp">using System;
+using System.Collections.Generic;
+
+public static class EventCenter
+{
+    private static readonly Dictionary&lt;string, Delegate&gt; _table = new();
+
+    public static void Subscribe(string eventName, Action callback)
+    {
+        _table[eventName] = _table.TryGetValue(eventName, out var d)
+            ? Delegate.Combine(d, callback)
+            : callback;
+    }
+
+    public static void Unsubscribe(string eventName, Action callback)
+    {
+        if (!_table.TryGetValue(eventName, out var d)) return;
+        var result = Delegate.Remove(d, callback);
+        if (result == null) _table.Remove(eventName);
+        else _table[eventName] = result;
+    }
+
+    public static void Publish(string eventName)
+    {
+        if (_table.TryGetValue(eventName, out var d))
+            (d as Action)?.Invoke();
+    }
+}
+
+// 使用:
+EventCenter.Subscribe(&quot;GameOver&quot;, ShowGameOverPanel);
+EventCenter.Publish(&quot;GameOver&quot;);
+</code></pre>
+<blockquote>
+<p><strong>Unity 特色做法</strong>:还可以用 <code>UnityEvent</code>(可在 Inspector 里拖连线)或 <strong>ScriptableObject 事件</strong>,把事件本身做成资产文件,进一步降低代码依赖。</p>
+</blockquote>
+<hr>
+<h3 id="3-状态模式state-ai-与角色控制的核心">3. 状态模式(State)—— AI 与角色控制的核心</h3>
+<p><strong>场景</strong>:敌人有&quot;巡逻 → 追击 → 攻击 → 死亡&quot;等状态。如果用一堆 <code>if-else</code> 和 bool 标志位写,状态一多就是灾难。</p>
+<pre><code class="language-csharp">// 状态接口
+public interface IState
+{
+    void Enter();
+    void Tick();   // 每帧执行
+    void Exit();
+}
+
+// 状态机(纯 C# 类,不继承 MonoBehaviour,可复用)
+public class StateMachine
+{
+    public IState Current { get; private set; }
+
+    public void ChangeState(IState next)
+    {
+        Current?.Exit();
+        Current = next;
+        Current.Enter();
+    }
+
+    public void Tick() =&gt; Current?.Tick();
+}
+</code></pre>
+<p>具体状态(以敌人 AI 为例):</p>
+<pre><code class="language-csharp">public class PatrolState : IState
+{
+    private readonly Enemy _enemy;
+    public PatrolState(Enemy enemy) =&gt; _enemy = enemy;
+
+    public void Enter() =&gt; _enemy.Animator.Play(&quot;Walk&quot;);
+    public void Tick()
+    {
+        _enemy.MoveAlongWaypoints();
+        if (_enemy.CanSeePlayer)
+            _enemy.FSM.ChangeState(new ChaseState(_enemy)); // 切换状态
+    }
+    public void Exit() { }
+}
+
+public class ChaseState : IState
+{
+    private readonly Enemy _enemy;
+    public ChaseState(Enemy enemy) =&gt; _enemy = enemy;
+
+    public void Enter() =&gt; _enemy.Animator.Play(&quot;Run&quot;);
+    public void Tick()
+    {
+        _enemy.ChasePlayer();
+        if (_enemy.DistanceToPlayer &lt; 2f)
+            _enemy.FSM.ChangeState(new AttackState(_enemy));
+        else if (!_enemy.CanSeePlayer)
+            _enemy.FSM.ChangeState(new PatrolState(_enemy));
+    }
+    public void Exit() { }
+}
+</code></pre>
+<p>驱动者:</p>
+<pre><code class="language-csharp">public class Enemy : MonoBehaviour
+{
+    public StateMachine FSM { get; private set; } = new StateMachine();
+
+    private void Start() =&gt; FSM.ChangeState(new PatrolState(this));
+    private void Update() =&gt; FSM.Tick();
+}
+</code></pre>
+<p>每加一个状态只是<strong>新增一个类</strong>,完全不改动旧代码——这就是开闭原则的体现。</p>
+<hr>
+<h3 id="4-对象池object-pool-性能优化必备">4. 对象池(Object Pool)—— 性能优化必备</h3>
+<p><strong>场景</strong>:子弹、特效、敌人尸体频繁 <code>Instantiate/Destroy</code> 会产生 GC 卡顿。对象池&quot;用完归还、循环使用&quot;。</p>
+<p>Unity 2021+ 内置了 <code>UnityEngine.Pool</code>:</p>
+<pre><code class="language-csharp">using UnityEngine;
+using UnityEngine.Pool;
+
+public class BulletSpawner : MonoBehaviour
+{
+    [SerializeField] private Bullet bulletPrefab;
+    private ObjectPool&lt;Bullet&gt; _pool;
+
+    private void Awake()
+    {
+        _pool = new ObjectPool&lt;Bullet&gt;(
+            createFunc:       () =&gt; Instantiate(bulletPrefab),      // 池空时创建
+            actionOnGet:      b  =&gt; b.gameObject.SetActive(true),   // 取出时激活
+            actionOnRelease:  b  =&gt; b.gameObject.SetActive(false),  // 归还时隐藏
+            actionOnDestroy:  b  =&gt; Destroy(b.gameObject),          // 超出容量销毁
+            defaultCapacity: 20,
+            maxSize: 100);
+    }
+
+    public void Fire(Vector3 pos, Vector3 dir)
+    {
+        Bullet b = _pool.Get();
+        b.transform.position = pos;
+        b.Launch(dir, onDead: () =&gt; _pool.Release(b)); // 子弹消亡时归还
+    }
+}
+</code></pre>
+<hr>
+<h3 id="5-命令模式command-撤销重做-输入系统">5. 命令模式(Command)—— 撤销/重做、输入系统</h3>
+<p><strong>场景</strong>:RTS 操作队列、棋类游戏悔棋、解谜游戏回退步数。把&quot;一次操作&quot;封装成对象,就能存起来、排队、撤销。</p>
+<pre><code class="language-csharp">public interface ICommand
+{
+    void Execute();
+    void Undo();
+}
+
+public class MoveCommand : ICommand
+{
+    private readonly Transform _target;
+    private readonly Vector3 _from;
+    private readonly Vector3 _to;
+
+    public MoveCommand(Transform target, Vector3 to)
+    {
+        _target = target;
+        _from = target.position;
+        _to = to;
+    }
+
+    public void Execute() =&gt; _target.position = _to;
+    public void Undo()    =&gt; _target.position = _from;
+}
+
+public class CommandManager
+{
+    private readonly Stack&lt;ICommand&gt; _history = new();
+
+    public void Do(ICommand command)
+    {
+        command.Execute();
+        _history.Push(command);
+    }
+
+    public void Undo()
+    {
+        if (_history.Count &gt; 0)
+            _history.Pop().Undo();
+    }
+}
+</code></pre>
+<p>在 MonoBehaviour 里使用:</p>
+<pre><code class="language-csharp">public class ChessController : MonoBehaviour
+{
+    private readonly CommandManager _cmdManager = new();
+
+    public void MovePiece(Transform piece, Vector3 targetPos)
+        =&gt; _cmdManager.Do(new MoveCommand(piece, targetPos));
+
+    private void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Z))
+            _cmdManager.Undo(); // 按 Z 悔棋
+    }
+}
+</code></pre>
+<hr>
+<h3 id="6-工厂模式factory-统一创建逻辑">6. 工厂模式(Factory)—— 统一创建逻辑</h3>
+<p><strong>场景</strong>:刷怪系统。调用方只说&quot;我要一只骷髅&quot;,不关心它怎么初始化。</p>
+<pre><code class="language-csharp">public enum EnemyType { Slime, Skeleton, Dragon }
+
+public class EnemyFactory : MonoBehaviour
+{
+    [SerializeField] private GameObject slimePrefab;
+    [SerializeField] private GameObject skeletonPrefab;
+    [SerializeField] private GameObject dragonPrefab;
+
+    public Enemy Create(EnemyType type, Vector3 position)
+    {
+        GameObject prefab = type switch
+        {
+            EnemyType.Slime    =&gt; slimePrefab,
+            EnemyType.Skeleton =&gt; skeletonPrefab,
+            EnemyType.Dragon   =&gt; dragonPrefab,
+            _ =&gt; throw new System.ArgumentOutOfRangeException(nameof(type))
+        };
+
+        var go = Instantiate(prefab, position, Quaternion.identity);
+        var enemy = go.GetComponent&lt;Enemy&gt;();
+        enemy.Init(); // 统一初始化入口(读配置表、绑定事件等)
+        return enemy;
+    }
+}
+</code></pre>
+<p>更进阶的做法是结合 <strong>ScriptableObject</strong> 存怪物数据,工厂查表生成,新增怪物时零代码改动。</p>
+<hr>
+<h3 id="7-策略模式strategy-可插拔的算法">7. 策略模式(Strategy)—— 可插拔的算法</h3>
+<p><strong>场景</strong>:同一个士兵可以拿剑(近战)、拿弓(远程)、用法杖(AOE)。攻击方式是可换的&quot;算法&quot;。</p>
+<pre><code class="language-csharp">public interface IAttackStrategy
+{
+    void Attack(Vector3 origin, Vector3 targetPos);
+}
+
+public class MeleeAttack : IAttackStrategy
+{
+    public void Attack(Vector3 origin, Vector3 targetPos)
+    {
+        // 近战判定:检测 origin 前方扇形范围
+        Debug.Log(&quot;挥剑近战攻击!&quot;);
+    }
+}
+
+public class RangedAttack : IAttackStrategy
+{
+    private readonly BulletSpawner _spawner;
+    public RangedAttack(BulletSpawner spawner) =&gt; _spawner = spawner;
+
+    public void Attack(Vector3 origin, Vector3 targetPos)
+    {
+        _spawner.Fire(origin, (targetPos - origin).normalized);
+        Debug.Log(&quot;射箭远程攻击!&quot;);
+    }
+}
+</code></pre>
+<p>使用者运行时自由切换:</p>
+<pre><code class="language-csharp">public class Soldier : MonoBehaviour
+{
+    private IAttackStrategy _strategy;
+    [SerializeField] private Transform target;
+
+    public void EquipWeapon(IAttackStrategy strategy) =&gt; _strategy = strategy;
+
+    private void Update()
+    {
+        if (Input.GetMouseButtonDown(0))
+            _strategy?.Attack(transform.position, target.position);
+    }
+}
+</code></pre>
+<blockquote>
+<p>新增一种攻击方式 = 新增一个实现 <code>IAttackStrategy</code> 的类,士兵的代码一行不用改。</p>
+</blockquote>
+<hr>
+<h3 id="8-组件模式component-unity-的立身之本">8. 组件模式(Component)—— Unity 的立身之本</h3>
+<p>Unity 引擎本身就是组件模式的教科书:</p>
+<ul>
+<li><code>GameObject</code> 只是一个<strong>容器</strong>,本身没有任何行为;</li>
+<li>所有能力(渲染、碰撞、移动、音效)都是 <code>Component</code> —— <code>Rigidbody</code>、<code>Collider</code>、<code>AudioSource</code>、你写的脚本……</li>
+<li>想给物体加功能 = <strong>组合</strong>组件,而不是继承出 <code>MonsterWithFlyableAndShootable</code> 这种继承地狱。</li>
+</ul>
+<p>这就是为什么官方反复强调&quot;<strong>组合优于继承</strong>&quot;。自己写代码时同理:把&quot;血量&quot;&quot;移动&quot;&quot;背包&quot;拆成独立组件挂到物体上,而不是写一个巨大的 <code>CharacterBase</code> 基类。</p>
+<hr>
+<h2 id="四-补充游戏开发特有的模式">四、补充:游戏开发特有的模式</h2>
+<p>GoF 23 式之外,游戏圈还有一本经典《Game Programming Patterns》(Robert Nystrom),其中和 Unity 强相关的:</p>
+<ul>
+<li><strong>游戏循环(Game Loop)</strong>:<code>Update()</code> + <code>FixedUpdate()</code> 就是;</li>
+<li><strong>更新方法(Update Method)</strong>:每帧逐对象更新;</li>
+<li><strong>双缓冲(Double Buffer)</strong>:Unity 渲染管线的帧缓冲;</li>
+<li><strong>事件队列(Event Queue)</strong>:解耦输入与处理时机;</li>
+<li><strong>服务定位器(Service Locator)</strong>:单例的替代方案,用注册表查找服务,方便替换实现(比如真机/编辑器用不同存档服务)。</li>
+</ul>
+<hr>
+<h2 id="五-避坑指南不要过度设计">五、避坑指南:不要过度设计</h2>
+<ol>
+<li><strong>先写能跑的代码,再重构出模式</strong>——模式是重构的终点,不是设计的起点。小项目里生搬抽象工厂只会增加复杂度。</li>
+<li><strong>单例别滥用</strong>,优先考虑依赖注入或 ScriptableObject 共享数据。</li>
+<li><strong>模式之间常组合使用</strong>:状态机里的状态可以用工厂创建,AI 的攻击可以注入策略,UI 用观察者监听数据。</li>
+<li><strong>判断标准很简单</strong>:如果加一个新需求(新怪物、新武器、新状态)时,你需要改动的旧代码越少,说明结构越好。</li>
+</ol>
+<p>建议学习路径:<strong>单例 → 观察者 → 状态 → 对象池 → 策略/工厂 → 命令</strong>,这六个吃透了,Unity 项目里 90% 的架构问题都能应对。剩下的模式遇到具体场景时再翻出来查。</p>
+
+                </div>
+            </article>
+        </div>
+
+        
+            <div class="next-post">
+                <div class="next gt-c-content-color-first">下一篇</div>
+                <a href="https://jackylvm.github.io/post/unity-monobehaviour-sheng-ming-zhou-qi-quan-jie-xi/" class="post-title gt-a-link">
+                    Unity MonoBehaviour 生命周期全解析
+                </a>
+            </div>
+        
+
+        
+
+        
+
+        
+
+        <div class="site-footer gt-c-content-color-first">
+    <div class="slogan gt-c-content-color-first"><h3>低级的欲望,放纵即可获得;高级的欲望,只有克制才能达到!</h3></div>
+    <div class="social-container">
+        
+            
+                <a href="https://github.com/jackylvm" target="_blank">
+                    <i class="fab fa-github gt-c-content-color-first"></i>
+                </a>
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+    </div>
+    <div class="footer-info">
+        Powered by <a href="https://github.com/getgridea/gridea" target="_blank">Gridea</a>
+    </div>
+    <div>
+        Theme by <a href="https://imhanjie.com/" target="_blank">imhanjie</a>, Powered by <a
+                href="https://github.com/getgridea/gridea" target="_blank">Gridea | <a href="https://jackylvm.github.io/atom.xml" target="_blank">RSS</a></a>
+    </div>
+</div>
+
+<script>
+  hljs.initHighlightingOnLoad()
+</script>
+
+    </div>
+</div>
+</body>
+</html>

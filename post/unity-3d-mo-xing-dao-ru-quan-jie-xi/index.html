@@ -1,0 +1,479 @@
+<html>
+<head>
+    <meta charset="utf-8"/>
+<meta name="description" content=""/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+
+<title>Unity 3D 模型导入全解析 | 路虽远行则将至. 事虽难做则必成!</title>
+
+<link rel="shortcut icon" href="https://jackylvm.github.io/favicon.ico?v=1798006830352">
+
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://jackylvm.github.io/styles/main.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.0/dist/css/bootstrap.min.css">
+
+<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets/highlight.min.js"></script>
+<script src="https://cdn.bootcss.com/highlight.js/9.15.10/languages/dockerfile.min.js"></script>
+<script src="https://cdn.bootcss.com/highlight.js/9.15.10/languages/dart.min.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/moment@2.27.0/moment.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.0/dist/js/bootstrap.min.js"></script>
+<!-- DEMO JS -->
+<!--<script src="media/scripts/index.js"></script>-->
+
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q55W99FYVJ"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+
+        gtag('js', new Date());
+        gtag('config', 'G-Q55W99FYVJ');
+    </script>
+
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.css">
+</head>
+<body>
+<div class="main gt-bg-theme-color-first">
+    <nav class="navbar navbar-expand-lg">
+    <div class="navbar-brand">
+        <img class="user-avatar" src="/images/avatar.png" alt="头像">
+        <div class="site-name gt-c-content-color-first">
+            路虽远行则将至. 事虽难做则必成!
+        </div>
+    </div>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="fas fa-bars gt-c-content-color-first" style="font-size: 18px"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <div class="navbar-nav mr-auto" style="text-align: center">
+            
+                <div class="nav-item">
+                    
+                        <a href="https://jackylvm.github.io" class="menu gt-a-link">
+                            首页
+                        </a>
+                    
+                </div>
+            
+                <div class="nav-item">
+                    
+                        <a href="https://ursamajorx.com/app/home" class="menu gt-a-link" target="_blank">
+                            大熊座
+                        </a>
+                    
+                </div>
+            
+                <div class="nav-item">
+                    
+                        <a href="https://github.com/jackylvm" class="menu gt-a-link" target="_blank">
+                            Github
+                        </a>
+                    
+                </div>
+            
+                <div class="nav-item">
+                    
+                        <a href="https://jackylvm.github.io/post/na-xie-ji-li-zi-ji-de-dong-xi" class="menu gt-a-link">
+                            座右铭
+                        </a>
+                    
+                </div>
+            
+                <div class="nav-item">
+                    
+                        <a href="https://jackylvm.github.io/post/about" class="menu gt-a-link">
+                            关于
+                        </a>
+                    
+                </div>
+            
+                <div class="nav-item">
+                    
+                        <a href="https://jackylvm.github.io/tags" class="menu gt-a-link">
+                            标签
+                        </a>
+                    
+                </div>
+            
+                <div class="nav-item">
+                    
+                        <a href="https://jackylvm.github.io/archives" class="menu gt-a-link">
+                            归档
+                        </a>
+                    
+                </div>
+            
+        </div>
+        <div style="text-align: center">
+            <form id="gridea-search-form" style="position: relative" data-update="1798006830352" action="/search/index.html">
+                <input class="search-input" autocomplete="off" spellcheck="false" name="q" placeholder="搜索文章" />
+                <i class="fas fa-search gt-c-content-color-first" style="position: absolute; top: 9px; left: 10px;"></i>
+            </form>
+        </div>
+    </div>
+</nav>
+
+    <div class="post-container">
+        <div class="post-detail gt-bg-theme-color-second">
+            <article class="gt-post-content">
+                <h2 class="post-title">
+                    Unity 3D 模型导入全解析
+                </h2>
+                <div class="post-info">
+                    <time class="post-time gt-c-content-color-first">
+                        · 2026-12-23 ·
+                    </time>
+                    
+                        <a href="https://jackylvm.github.io/tag/mL7ofndKNl/" class="post-tags">
+                            # Unity
+                        </a>
+                    
+                </div>
+                <div class="post-content">
+                    <p>Unity 3D 模型导入全解析：彻底搞懂 Model、Rig、Animation、Materials 四大页签</p>
+<!-- more -->
+<p>在 Unity 开发中，几乎每个 3D 项目都会频繁和 <code>.fbx</code>、<code>.obj</code> 等模型资产打交道。很多开发者导入模型后，往往直接拖进场景就完事了，结果后期频频遇到<strong>内存暴涨、模型大小不对、动画扭曲、材质无法修改、角色原地漂移</strong>等让人头疼的问题。</p>
+<p>其实，这些问题大多可以在源头解决——就在模型导入后的 Inspector 面板中。这篇文章将带你系统梳理 <strong>Model、Rig、Animation、Materials</strong> 四个页签的核心参数、高频避坑点以及一套可直接落地的标准导入工作流。</p>
+<!-- more -->
+<h2 id="目录">目录</h2>
+<ol>
+<li><a href="#1-model-%E9%A1%B5%E7%AD%BE%E5%87%A0%E4%BD%95%E6%95%B0%E6%8D%AE%E4%B8%8E%E6%80%A7%E8%83%BD%E5%BA%95%E7%BA%BF">Model 页签：几何数据与性能底线</a></li>
+<li><a href="#2-rig-%E9%A1%B5%E7%AD%BE%E9%AA%A8%E9%AA%BC%E7%BB%91%E5%AE%9A%E4%B8%8E%E5%8A%A8%E7%94%BB%E5%A4%8D%E7%94%A8">Rig 页签：骨骼绑定与动画复用</a></li>
+<li><a href="#3-animation-%E9%A1%B5%E7%AD%BE%E7%89%87%E6%AE%B5%E8%A3%81%E5%89%AA%E4%B8%8E%E6%A0%B9%E8%BF%90%E5%8A%A8%E6%8E%A7%E5%88%B6">Animation 页签：片段裁剪与根运动控制</a></li>
+<li><a href="#4-materials-%E9%A1%B5%E7%AD%BE%E8%B4%B4%E5%9B%BE%E6%8F%90%E5%8F%96%E4%B8%8E%E6%9D%90%E8%B4%A8%E6%98%A0%E5%B0%84">Materials 页签：贴图提取与材质映射</a></li>
+<li><a href="#5-%E6%80%BB%E7%BB%93%E6%A0%87%E5%87%86%E5%AF%BC%E5%85%A5%E5%B7%A5%E4%BD%9C%E6%B5%81-checklist">总结：标准导入工作流 Checklist</a></li>
+<li><a href="#6-%E9%99%84%E5%BD%95%E5%9B%9B%E9%A1%B5%E7%AD%BE%E9%87%8D%E7%82%B9%E5%8F%82%E6%95%B0%E9%80%9F%E6%9F%A5%E8%A1%A8">附录：四页签重点参数速查表</a></li>
+</ol>
+<hr>
+<h2 id="1-model-页签几何数据与性能底线">1. Model 页签：几何数据与性能底线</h2>
+<p><strong>核心定位</strong>：控制模型本身的网格（Mesh）、比例、光照、碰撞体以及法线/切线等几何数据的导入方式。</p>
+<h3 id="高频关键参数">高频关键参数</h3>
+<ul>
+<li><strong>Scene（场景属性）</strong>
+<ul>
+<li><strong>Scale Factor</strong>：缩放系数（默认 <code>1</code>）。如果美术在 Blender/Maya 中导出的单位与 Unity 不一致（比如大了 100 倍），优先在此处调整，或勾选下方的 <code>Convert Units</code>。</li>
+<li><strong>Import BlendShapes</strong>：是否导入融合变形（面部表情、肌肉伸缩等）。没有表情动画的模型可以关掉，节省不必要的内存。</li>
+<li><strong>Import Visibility / Cameras / Lights</strong>：导入时是否保留建模软件里的显隐动画、摄像机和灯光。做角色和场景资产时，建议<strong>取消勾选</strong> Cameras 和 Lights，避免污染 Unity 场景。</li>
+</ul>
+</li>
+<li><strong>Meshes（网格属性）</strong>
+<ul>
+<li><strong>Mesh Compression</strong>：网格压缩（Off / Low / Medium / High）。<em>注意</em>：它只能减小硬盘包体大小，<strong>不会减少运行时内存</strong>，且压缩过高可能导致顶点偏移或接缝撕裂。</li>
+<li><strong>Read/Write Enabled</strong>：是否允许代码在运行时读写顶点数据（如程序化修改网格、网格碰撞计算）。</li>
+<li><strong>Generate Colliders</strong>：自动为模型生成 <code>MeshCollider</code>。适合静态地形或简单建筑，角色和动态物体慎用。</li>
+</ul>
+</li>
+<li><strong>Geometry（几何体与法线）</strong>
+<ul>
+<li><strong>Normals &amp; Tangents</strong>：法线和切线计算方式。默认 <code>Import</code>（使用美术导出的数据）；如果模型受光出现奇怪的黑块或硬边接缝，可以尝试改为 <code>Calculate</code> 并微调 <code>Smoothing Angle</code>（平滑角度）。</li>
+<li><strong>Generate Lightmap UVs</strong>：是否为烘焙光照贴图生成第二套 UV。需要参与静态烘焙的场景物体必须勾选。</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>避坑提示</strong>：<code>Read/Write Enabled</code> 勾选后，模型顶点数据会在 <strong>CPU 内存和 GPU 显存中各存一份</strong>，直接导致该模型网格内存翻倍。除非你的脚本确实需要动态读取顶点，否则务必保持关闭。</p>
+</blockquote>
+<hr>
+<h2 id="2-rig-页签骨骼绑定与动画复用">2. Rig 页签：骨骼绑定与动画复用</h2>
+<p><strong>核心定位</strong>：决定模型的骨骼系统如何与 Unity 动画系统对接，以及不同模型之间能否共用同一套动画。</p>
+<h3 id="四种-animation-type-对比">四种 Animation Type 对比</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">类型</th>
+<th style="text-align:left">适用场景</th>
+<th style="text-align:left">核心特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>None</strong></td>
+<td style="text-align:left">静态物体（建筑、石头、武器、道具）</td>
+<td style="text-align:left">不导入任何骨骼和动画信息，最节省性能与内存</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Legacy</strong></td>
+<td style="text-align:left">极老的 Unity 4.x 遗留项目</td>
+<td style="text-align:left">使用旧版 <code>Animation</code> 组件，现代项目通常不选</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Generic</strong></td>
+<td style="text-align:left"><strong>非人形生物或机械</strong>（猫、狗、龙、门、宝箱等）</td>
+<td style="text-align:left">动画直接绑定骨骼层级路径，性能开销略低，但动画<strong>不能</strong>跨不同骨架命名的模型直接共用</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Humanoid</strong></td>
+<td style="text-align:left"><strong>人形角色</strong>（主角、NPC、敌人）</td>
+<td style="text-align:left">映射到标准 <strong>Avatar（化身）</strong> 骨架，不同体型、不同来源（如 Mixamo）的模型<strong>可共用同一套动画</strong>（重定向 Retargeting）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="关键选项">关键选项</h3>
+<ul>
+<li><strong>Avatar Definition（化身定义）</strong>
+<ul>
+<li><strong>Create From This Model</strong>：根据当前模型自身的骨骼生成一份新的 Avatar 资产。</li>
+<li><strong>Copy From Other Avatar</strong>：专门用于<strong>纯动画 FBX</strong>（只有动作没有网格）。直接复用主角色的 Avatar，既能保证骨骼映射一致，又能避免生成冗余资产。</li>
+</ul>
+</li>
+<li><strong>Configure...（仅 Humanoid 可用）</strong>
+<ul>
+<li>点击后进入骨骼映射视图。如果某个骨骼节点显示<strong>红色</strong>，说明 Unity 自动识别失败，需要手动拖入对应骨骼；也可以在底部 <code>Pose</code> 菜单中执行 <code>Enforce T-Pose</code>，修正初始姿势，防止重定向后动作扭曲。</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="3-animation-页签片段裁剪与根运动控制">3. Animation 页签：片段裁剪与根运动控制</h2>
+<p><strong>核心定位</strong>：当 <code>Rig</code> 不为 <code>None</code> 且模型包含动画数据时可用。用来切分动画片段、设置循环、处理根运动（Root Motion）以及动画压缩。</p>
+<h3 id="高频关键参数-2">高频关键参数</h3>
+<ul>
+<li><strong>Clips（动画片段列表）</strong>
+<ul>
+<li>如果单个 FBX 内置了多段连续动作，可以通过列表下方的 <code>+</code> / <code>-</code> 切分成多个独立的 <code>AnimationClip</code>（设置 <code>Start</code> 和 <code>End</code> 帧）。</li>
+<li><strong>Loop Time</strong>：是否循环播放。<code>Idle</code>、<code>Walk</code>、<code>Run</code> 等循环动作必勾；<code>Attack</code>、<code>Jump</code>、<code>Die</code> 等一次性动作不要勾选。</li>
+</ul>
+</li>
+<li><strong>Root Transform（根运动烘焙，极易踩坑）</strong>
+<ul>
+<li>包含 <strong>Rotation（旋转）</strong>、<strong>Position (Y)（高度）</strong>、<strong>Position (XZ)（水平位移）</strong> 三个选项。</li>
+<li>勾选 <strong>Bake Into Pose</strong> 后，动画自带的位移/旋转不会驱动物体真实的 <code>Transform</code> 移动，而是“烘焙”在动作本身里。</li>
+<li><strong>Based Upon</strong>：参考基准（如 <code>Original</code>、<code>Body Orientation</code>、<code>Feet</code>），决定角色脚底是否贴地、朝向是否偏移。</li>
+</ul>
+</li>
+<li><strong>Anim. Compression（动画压缩）</strong>
+<ul>
+<li>默认 <code>Keyframe Reduction</code>（关键帧精简）或 <code>Optimal</code>（最优压缩），通常能在几乎不损失视觉效果的前提下大幅降低动画内存占用。</li>
+</ul>
+</li>
+<li><strong>Curves &amp; Events（曲线与事件）</strong>
+<ul>
+<li>可直接在此给 <code>AnimationClip</code> 添加自定义曲线（用于驱动 Shader 参数或脚本数值）以及帧事件（如播放脚步声、开启攻击判定框）。</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p><strong>避坑提示</strong>：如果你的项目是纯靠代码控制 <code>transform.position</code> 或 <code>CharacterController</code> 移动角色（不使用 Root Motion），而播放走路/攻击动画时角色突然“瞬移”或播完又弹回原点，多半是忘记在 <code>Root Transform Position (XZ)</code> 中勾选 <strong>Bake Into Pose</strong>。</p>
+</blockquote>
+<hr>
+<h2 id="4-materials-页签贴图提取与材质映射">4. Materials 页签：贴图提取与材质映射</h2>
+<p><strong>核心定位</strong>：管理模型自带的材质球、贴图提取以及材质槽位的重映射规则。</p>
+<h3 id="高频关键参数-3">高频关键参数</h3>
+<ul>
+<li><strong>Material Creation Mode（材质创建模式）</strong>
+<ul>
+<li>默认通常为 <code>Import via MaterialDescription</code>（导入嵌入的材质）。直接引用的 FBX 内部材质是<strong>只读的</strong>，无法直接在 Unity 中修改 Shader（如切换 URP/HDRP）或调整金属度、粗糙度等参数。</li>
+</ul>
+</li>
+<li><strong>Extract Textures / Extract Materials（提取贴图与材质）</strong>
+<ul>
+<li>点击这两个按钮，可以将 FBX 内嵌的贴图和材质球提取到工程目录中，生成独立的图片和 <code>.mat</code> 资产，之后就能自由编辑。</li>
+</ul>
+</li>
+<li><strong>Remapped Materials（材质重映射）</strong>
+<ul>
+<li>当美术修改模型重新覆盖导出 FBX 后，可以通过该列表手动将模型里的某个材质槽位重新指向项目中已有的 <code>.mat</code> 文件，避免材质丢失。</li>
+</ul>
+</li>
+<li><strong>Location（旧版选项）</strong>
+<ul>
+<li><code>Use Embedded Materials</code>（使用内嵌）与 <code>Use External Materials (Legacy)</code>（使用外部材质）。新项目通常更推荐使用上方的 <code>Extract Materials</code> 工作流。</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2 id="5-总结标准导入工作流-checklist">5. 总结：标准导入工作流 Checklist</h2>
+<p>为了避免遗漏关键配置，日常导入 3D 模型时，可以按照从左到右的顺序快速过一遍这个清单：</p>
+<ol>
+<li><strong>Model</strong>：调正 <code>Scale Factor</code>，取消无用的 Cameras / Lights，确认关闭不必要的 <code>Read/Write Enabled</code>。</li>
+<li><strong>Rig</strong>：根据资产类型选定 <code>None</code> / <code>Generic</code> / <code>Humanoid</code>；人形检查 <code>Configure</code> 是否有红点，纯动画文件选择 <code>Copy From Other Avatar</code>，<strong>点击右下角 <code>Apply</code></strong>。</li>
+<li><strong>Animation</strong>：切分所需的 <code>Clip</code>，勾选循环动作的 <code>Loop Time</code>，根据移动方案设置 <code>Bake Into Pose</code>，按需调整动画压缩。</li>
+<li><strong>Materials</strong>：使用 <code>Extract Textures</code> 和 <code>Extract Materials</code> 提取资产，切换至项目对应的管线 Shader。</li>
+</ol>
+<hr>
+<h2 id="6-附录四页签重点参数速查表">6. 附录：四页签重点参数速查表</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">页签</th>
+<th style="text-align:left">核心参数</th>
+<th style="text-align:left">作用与设置建议</th>
+<th style="text-align:left">避坑 / 性能提示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Model</strong></td>
+<td style="text-align:left"><strong>Scale Factor</strong></td>
+<td style="text-align:left">调整模型导入比例（默认 <code>1</code>），与建模软件单位不一致时优先在此修正</td>
+<td style="text-align:left">也可配合勾选 <code>Convert Units</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Model</strong></td>
+<td style="text-align:left"><strong>Import Cameras / Lights</strong></td>
+<td style="text-align:left">是否导入建模软件自带的摄像机和灯光</td>
+<td style="text-align:left">角色与场景资源通常<strong>取消勾选</strong>，避免污染 Unity 场景</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Model</strong></td>
+<td style="text-align:left"><strong>Import BlendShapes</strong></td>
+<td style="text-align:left">是否导入面部表情、肌肉伸缩等融合变形</td>
+<td style="text-align:left">无表情动画需求的模型建议关闭以节省内存</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Model</strong></td>
+<td style="text-align:left"><strong>Read/Write Enabled</strong></td>
+<td style="text-align:left">允许代码运行时读写顶点数据（如程序化改网格）</td>
+<td style="text-align:left">开启会使顶点数据在 CPU/GPU 双存导致内存翻倍，非必要<strong>关闭</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Model</strong></td>
+<td style="text-align:left"><strong>Mesh Compression</strong></td>
+<td style="text-align:left">网格压缩（Off / Low / Medium / High）</td>
+<td style="text-align:left">仅减小包体体积，<strong>不减少运行时内存</strong>，过高易产生接缝</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Model</strong></td>
+<td style="text-align:left"><strong>Generate Colliders</strong></td>
+<td style="text-align:left">自动为模型生成 <code>MeshCollider</code></td>
+<td style="text-align:left">仅适合静态地形/建筑，角色和动态物体慎用</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Model</strong></td>
+<td style="text-align:left"><strong>Normals &amp; Tangents</strong></td>
+<td style="text-align:left">法线与切线计算方式（默认 <code>Import</code>）</td>
+<td style="text-align:left">模型受光有黑块或硬边接缝时，可改 <code>Calculate</code> 并调 <code>Smoothing Angle</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Model</strong></td>
+<td style="text-align:left"><strong>Generate Lightmap UVs</strong></td>
+<td style="text-align:left">为光照贴图烘焙生成第二套 UV</td>
+<td style="text-align:left">参与静态光照烘焙的场景物体<strong>必勾</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Rig</strong></td>
+<td style="text-align:left"><strong>Animation Type</strong></td>
+<td style="text-align:left">静态选 <code>None</code>；动物/机械选 <code>Generic</code>；人形选 <code>Humanoid</code></td>
+<td style="text-align:left"><code>Humanoid</code> 可跨模型复用动画；修改后<strong>必须点 Apply</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Rig</strong></td>
+<td style="text-align:left"><strong>Avatar Definition</strong></td>
+<td style="text-align:left">新模型选 <code>Create From This Model</code>；纯动画 FBX 选 <code>Copy From Other Avatar</code></td>
+<td style="text-align:left">纯动画复用主角色 Avatar 可避免骨骼不一致及冗余资产</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Rig</strong></td>
+<td style="text-align:left"><strong>Configure...</strong></td>
+<td style="text-align:left">仅 <code>Humanoid</code> 可用，检查并映射标准人形骨骼</td>
+<td style="text-align:left">出现红色节点需手动拖拽；异常扭曲可点 <code>Pose -&gt; Enforce T-Pose</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Animation</strong></td>
+<td style="text-align:left"><strong>Clips (Start / End)</strong></td>
+<td style="text-align:left">将单个 FBX 内的多段连续动作切分为独立 <code>AnimationClip</code></td>
+<td style="text-align:left">配合 <code>+</code> / <code>-</code> 增删片段</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Animation</strong></td>
+<td style="text-align:left"><strong>Loop Time</strong></td>
+<td style="text-align:left">控制动画是否循环播放</td>
+<td style="text-align:left"><code>Idle / Walk / Run</code> <strong>必勾</strong>；<code>Attack / Die</code> 不勾</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Animation</strong></td>
+<td style="text-align:left"><strong>Bake Into Pose</strong></td>
+<td style="text-align:left">勾选后将旋转/Y高度/XZ位移烘焙进动作，不驱动物体真实 Transform</td>
+<td style="text-align:left">纯代码移动角色（不用 Root Motion）时，通常勾选 <strong>XZ</strong> 与 <strong>Y</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Animation</strong></td>
+<td style="text-align:left"><strong>Anim. Compression</strong></td>
+<td style="text-align:left">动画压缩（默认 <code>Keyframe Reduction</code> 或 <code>Optimal</code>）</td>
+<td style="text-align:left">几乎不损视觉效果的前提下显著降低动画内存</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Animation</strong></td>
+<td style="text-align:left"><strong>Curves &amp; Events</strong></td>
+<td style="text-align:left">添加自定义参数曲线及帧事件（脚步声、攻击判定帧等）</td>
+<td style="text-align:left">配合 Animancer 使用时，也可选择在 <code>ClipTransition</code> 里配事件</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Materials</strong></td>
+<td style="text-align:left"><strong>Extract Textures / Materials</strong></td>
+<td style="text-align:left">将 FBX 内嵌的贴图和材质提取为工程中可编辑的独立资产</td>
+<td style="text-align:left">默认内嵌材质为<strong>只读</strong>，提取后才能自由更换 URP/HDRP Shader</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Materials</strong></td>
+<td style="text-align:left"><strong>Remapped Materials</strong></td>
+<td style="text-align:left">将模型材质槽位重新指向项目中已有的 <code>.mat</code> 文件</td>
+<td style="text-align:left">美术重新覆盖导出 FBX 后，用于防止材质丢失</td>
+</tr>
+</tbody>
+</table>
+
+                </div>
+            </article>
+        </div>
+
+        
+            <div class="next-post">
+                <div class="next gt-c-content-color-first">下一篇</div>
+                <a href="https://jackylvm.github.io/post/she-ji-mo-shi-xiang-jie-unity-c-fang-xiang/" class="post-title gt-a-link">
+                    设计模式详解(Unity + C# 方向)
+                </a>
+            </div>
+        
+
+        
+
+        
+
+        
+
+        <div class="site-footer gt-c-content-color-first">
+    <div class="slogan gt-c-content-color-first"><h3>低级的欲望,放纵即可获得;高级的欲望,只有克制才能达到!</h3></div>
+    <div class="social-container">
+        
+            
+                <a href="https://github.com/jackylvm" target="_blank">
+                    <i class="fab fa-github gt-c-content-color-first"></i>
+                </a>
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+        
+    </div>
+    <div class="footer-info">
+        Powered by <a href="https://github.com/getgridea/gridea" target="_blank">Gridea</a>
+    </div>
+    <div>
+        Theme by <a href="https://imhanjie.com/" target="_blank">imhanjie</a>, Powered by <a
+                href="https://github.com/getgridea/gridea" target="_blank">Gridea | <a href="https://jackylvm.github.io/atom.xml" target="_blank">RSS</a></a>
+    </div>
+</div>
+
+<script>
+  hljs.initHighlightingOnLoad()
+</script>
+
+    </div>
+</div>
+</body>
+</html>
